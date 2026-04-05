@@ -1,0 +1,3198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Грамматический справочник ВПР 6 класс</title>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-roboto@5.0.0/index.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 25%, #FF6B6B 50%, #4ECDC4 75%, #45B7D1 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '☀️';
+            position: fixed;
+            font-size: 8em;
+            opacity: 0.1;
+            top: 5%;
+            right: 5%;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '🌻';
+            position: fixed;
+            font-size: 6em;
+            opacity: 0.15;
+            bottom: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .floating-element {
+            position: fixed;
+            font-size: 3em;
+            opacity: 0.1;
+            z-index: 0;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            min-height: 90vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #4CAF50 0%, #8BC34A 50%, #FFC107 100%);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+            flex-shrink: 0;
+            box-shadow: 5px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-title {
+            color: #fff;
+            font-size: 1.4em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            padding-bottom: 15px;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .sidebar .tab-btn {
+            padding: 15px 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #fff;
+            transition: all 0.3s ease;
+            border-radius: 15px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid transparent;
+        }
+
+        .sidebar .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateX(5px);
+        }
+
+        .sidebar .tab-btn.active {
+            background: #fff;
+            color: #4CAF50;
+            border-left-color: #4CAF50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .sidebar .tab-btn .icon {
+            font-size: 1.5em;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 0;
+            overflow-y: auto;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.95)),
+                        url('https://image.qwenlm.ai/public_source/66db0d46-d467-4723-8cda-76a8cf53ac3e/1a2b3c4d5-e6f7-8g9h-i0j1-k2l3m4n5o6p7.png') center/cover;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 50%, #FFC107 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '📚';
+            position: absolute;
+            font-size: 10em;
+            opacity: 0.1;
+            top: -30px;
+            right: -30px;
+        }
+
+        .header::after {
+            content: '✏️';
+            position: absolute;
+            font-size: 8em;
+            opacity: 0.1;
+            bottom: -20px;
+            left: -20px;
+        }
+
+        .header h1 {
+            position: relative;
+            color: #fff;
+            font-size: 2.8em;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            position: relative;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.4em;
+            font-weight: 500;
+        }
+
+        .content-container {
+            padding: 0;
+            min-height: 600px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            min-height: 600px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .content-wrapper {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .topic-section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 8px solid #4CAF50;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .topic-section h2 {
+            color: #4CAF50;
+            font-size: 2.3em;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .topic-section h3 {
+            color: #764ba2;
+            font-size: 1.7em;
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+
+        .explanation {
+            background: linear-gradient(135deg, #fff 0%, #F1F8E9 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            line-height: 2;
+            color: #333;
+            font-size: 1.35em;
+            border: 3px solid #C5E1A5;
+        }
+
+        .examples {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 6px solid #2196F3;
+        }
+
+        .examples h4 {
+            color: #1976D2;
+            margin-bottom: 20px;
+            font-size: 1.45em;
+            font-weight: 600;
+        }
+
+        .example-item {
+            background: #fff;
+            padding: 18px 20px;
+            margin: 12px 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .example-item:hover {
+            transform: translateX(10px);
+        }
+
+        .example-item .eng {
+            color: #4CAF50;
+            font-weight: 700;
+            flex: 1;
+            font-size: 1.25em;
+        }
+
+        .example-item .ru {
+            color: #666;
+            font-size: 1.15em;
+        }
+
+        .quiz-section {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 50%, #FFC107 100%);
+            border-radius: 20px;
+            padding: 40px;
+            color: #fff;
+            box-shadow: 0 15px 50px rgba(76, 175, 80, 0.4);
+        }
+
+        .quiz-section h3 {
+            color: #fff;
+            font-size: 1.9em;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .quiz-progress {
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .quiz-score {
+            background: #fff;
+            color: #4CAF50;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.25em;
+        }
+
+        .quiz-question {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .quiz-question p {
+            font-size: 1.55em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .question-number {
+            background: #fff;
+            color: #4CAF50;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-size: 1.05em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.25);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.25em;
+            font-weight: 600;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .quiz-option.selected {
+            background: #fff;
+            color: #4CAF50;
+            border-color: #fff;
+        }
+
+        .quiz-option.wrong {
+            background: #f44336;
+            border-color: #f44336;
+            animation: shake 0.5s ease;
+        }
+
+        .quiz-option.correct {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .quiz-btn {
+            background: #fff;
+            color: #4CAF50;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 35px;
+            font-size: 1.35em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .quiz-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quiz-result {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .quiz-result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-display {
+            font-size: 3.8em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .feedback {
+            font-size: 1.75em;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.4);
+            height: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A, #FFC107);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 15px;
+        }
+
+        .quiz-restart {
+            background: rgba(255, 255, 255, 0.3);
+            border: 3px solid #fff;
+            color: #fff;
+            padding: 18px 40px;
+            border-radius: 30px;
+            font-size: 1.25em;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .quiz-restart:hover {
+            background: #fff;
+            color: #4CAF50;
+            transform: scale(1.05);
+        }
+
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .grammar-table th,
+        .grammar-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 1.15em;
+        }
+
+        .grammar-table th {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.25em;
+        }
+
+        .grammar-table tr:hover {
+            background: #F1F8E9;
+        }
+
+        .highlight {
+            background: #FFF9C4;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: #F57F17;
+            font-size: 1.05em;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #FFF9C4 0%, #FFECB3 100%);
+            border-left: 6px solid #FFC107;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            font-size: 1.25em;
+        }
+
+        .tip-box strong {
+            color: #F57F17;
+            font-size: 1.15em;
+        }
+
+        .stars-container {
+            font-size: 2.8em;
+            margin: 25px 0;
+        }
+
+        .star {
+            color: #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .star.filled {
+            color: #FFC107;
+            animation: starPop 0.3s ease;
+        }
+
+        @keyframes starPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .sidebar-title {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .sidebar .tab-btn {
+                flex: 0 0 auto;
+                min-width: 150px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header p {
+                font-size: 1.1em;
+            }
+
+            .content-wrapper {
+                padding: 25px;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: #f00;
+            animation: fall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Summer decorative elements */
+        .summer-decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sun {
+            top: 20px;
+            right: 20px;
+            font-size: 5em;
+            animation: spin 20s linear infinite;
+        }
+
+        .cloud {
+            top: 100px;
+            left: 100px;
+            font-size: 4em;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .butterfly {
+            bottom: 150px;
+            right: 100px;
+            font-size: 3em;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element" style="top: 15%; left: 8%;">🌺</div>
+    <div class="floating-element" style="top: 25%; right: 12%;">🌴</div>
+    <div class="floating-element" style="bottom: 20%; right: 8%;">🏖️</div>
+    <div class="floating-element" style="bottom: 30%; left: 10%;">🦋</div>
+    <div class="floating-element" style="top: 40%; left: 5%;">🌻</div>
+    <div class="floating-element" style="top: 60%; right: 6%;">🐝</div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-title">📖 Грамматика 6 класс</div>
+            <button class="tab-btn active" data-tab="nouns">
+                <span class="icon">📝</span>
+                Существительные
+            </button>
+            <button class="tab-btn" data-tab="articles">
+                <span class="icon">🔤</span>
+                Артикли
+            </button>
+            <button class="tab-btn" data-tab="pronouns">
+                <span class="icon">👤</span>
+                Местоимения
+            </button>
+            <button class="tab-btn" data-tab="adjectives">
+                <span class="icon">🎨</span>
+                Прилагательные
+            </button>
+            <button class="tab-btn" data-tab="tenses">
+                <span class="icon">⏰</span>
+                Времена
+            </button>
+            <button class="tab-btn" data-tab="perfect">
+                <span class="icon">✨</span>
+                Present Perfect
+            </button>
+            <button class="tab-btn" data-tab="passive">
+                <span class="icon">🔄</span>
+                Passive Voice
+            </button>
+            <button class="tab-btn" data-tab="conditionals">
+                <span class="icon">🔀</span>
+                Conditionals
+            </button>
+            <button class="tab-btn" data-tab="reported">
+                <span class="icon">💬</span>
+                Reported Speech
+            </button>
+            <button class="tab-btn" data-tab="modals">
+                <span class="icon">💪</span>
+                Модальные глаголы
+            </button>
+            <button class="tab-btn" data-tab="quantifiers">
+                <span class="icon">🔢</span>
+                Количество
+            </button>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <h1>📚 Грамматический справочник</h1>
+                <p>Английский язык • 6 класс • ВПР</p>
+            </div>
+
+            <div class="content-container">
+                <!-- СУЩЕСТВИТЕЛЬНЫЕ -->
+                <div class="tab-content active" id="nouns">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">📝 Nouns / Существительные</span>
+                        <div class="topic-section">
+                            <h2>📝 Существительные (Nouns)</h2>
+                            
+                            <h3>Множественное число</h3>
+                            <div class="explanation">
+                                <p>Большинство существительных во множественном числе образуются путём добавления окончания <span class="highlight">-s</span> или <span class="highlight">-es</span>.</p>
+                                <div class="tip-box">
+                                    <strong>💡 Запомни:</strong> Если слово заканчивается на -s, -ss, -sh, -ch, -x, -o, добавляем -es!
+                                </div>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">cat → cats</span>
+                                    <span class="ru">кошка → кошки</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">box → boxes</span>
+                                    <span class="ru">коробка → коробки</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">child → children</span>
+                                    <span class="ru">ребёнок → дети (исключение!)</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">man → men</span>
+                                    <span class="ru">мужчина → мужчины (исключение!)</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">woman → women</span>
+                                    <span class="ru">женщина → женщины (исключение!)</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">mouse → mice</span>
+                                    <span class="ru">мышь → мыши (исключение!)</span>
+                                </div>
+                            </div>
+
+                            <h3>Притяжательный падеж</h3>
+                            <div class="explanation">
+                                <p>Показывает принадлежность. Добавляем <span class="highlight">'s</span> к существительному.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">Tom's book</span>
+                                    <span class="ru">книга Тома</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">my sister's room</span>
+                                    <span class="ru">комната моей сестры</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">the boys' toys</span>
+                                    <span class="ru">игрушки мальчиков</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="nouns">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>Какое множественное число у слова "child"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">childs</div>
+                                        <div class="quiz-option">children</div>
+                                        <div class="quiz-option">childes</div>
+                                        <div class="quiz-option">childrens</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>Множественное число слова "box"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">boxes</div>
+                                        <div class="quiz-option">boxs</div>
+                                        <div class="quiz-option">boxies</div>
+                                        <div class="quiz-option">boxs'</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>Выбери правильную форму: "This is ___ bag."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Mary</div>
+                                        <div class="quiz-option">Marys</div>
+                                        <div class="quiz-option">Mary's</div>
+                                        <div class="quiz-option">Marys'</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>Множественное число слова "man"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">mans</div>
+                                        <div class="quiz-option">men</div>
+                                        <div class="quiz-option">menes</div>
+                                        <div class="quiz-option">mans'</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>Множественное число слова "bus"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">buses</div>
+                                        <div class="quiz-option">buss</div>
+                                        <div class="quiz-option">busies</div>
+                                        <div class="quiz-option">bus</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>Множественное число слова "mouse"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">mouses</div>
+                                        <div class="quiz-option">mousees</div>
+                                        <div class="quiz-option">mousies</div>
+                                        <div class="quiz-option">mice</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>"The ___ toys are on the floor."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">boy's</div>
+                                        <div class="quiz-option">boys'</div>
+                                        <div class="quiz-option">boys</div>
+                                        <div class="quiz-option">boies'</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>Множественное число слова "woman"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">womans</div>
+                                        <div class="quiz-option">womenses</div>
+                                        <div class="quiz-option">women</div>
+                                        <div class="quiz-option">womens</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>Множественное число слова "tooth"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">teeth</div>
+                                        <div class="quiz-option">tooths</div>
+                                        <div class="quiz-option">tothes</div>
+                                        <div class="quiz-option">toothies</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"This is my ___ car." (брата)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">brother</div>
+                                        <div class="quiz-option">brother's</div>
+                                        <div class="quiz-option">brothers</div>
+                                        <div class="quiz-option">brothers'</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('nouns')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('nouns')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- АРТИКЛИ -->
+                <div class="tab-content" id="articles">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">🔤 Articles / Артикли</span>
+                        <div class="topic-section">
+                            <h2>🔤 Артикли (Articles)</h2>
+                            
+                            <h3>Неопределённый артикль a / an</h3>
+                            <div class="explanation">
+                                <p>Используется с исчисляемыми существительными в единственном числе.</p>
+                                <div class="tip-box">
+                                    <strong>💡 Запомни:</strong> <span class="highlight">a</span> — перед согласным, <span class="highlight">an</span> — перед гласным!
+                                </div>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">a cat</span>
+                                    <span class="ru">кошка</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">an apple</span>
+                                    <span class="ru">яблоко</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">an hour</span>
+                                    <span class="ru">час</span>
+                                </div>
+                            </div>
+
+                            <h3>Определённый артикль the</h3>
+                            <div class="explanation">
+                                <p>Используется для конкретных или единственных предметов.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">the sun</span>
+                                    <span class="ru">солнце</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">the moon</span>
+                                    <span class="ru">луна</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">the USA</span>
+                                    <span class="ru">США</span>
+                                </div>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Случай</th>
+                                    <th>Артикль</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>Первое упоминание</td>
+                                    <td>a / an</td>
+                                    <td>I saw a cat.</td>
+                                </tr>
+                                <tr>
+                                    <td>Повторное упоминание</td>
+                                    <td>the</td>
+                                    <td>The cat was black.</td>
+                                </tr>
+                                <tr>
+                                    <td>Единственный предмет</td>
+                                    <td>the</td>
+                                    <td>The Earth</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="articles">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>___ apple a day keeps the doctor away.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">A</div>
+                                        <div class="quiz-option">An</div>
+                                        <div class="quiz-option">The</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>___ sun is very hot today.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">A</div>
+                                        <div class="quiz-option">An</div>
+                                        <div class="quiz-option">The</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>I have ___ dog.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">a</div>
+                                        <div class="quiz-option">an</div>
+                                        <div class="quiz-option">the</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>She is ___ honest person.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">a</div>
+                                        <div class="quiz-option">an</div>
+                                        <div class="quiz-option">the</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>___ Earth goes around ___ sun.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">A / a</div>
+                                        <div class="quiz-option">An / an</div>
+                                        <div class="quiz-option">The / the</div>
+                                        <div class="quiz-option">— / —</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>I saw ___ elephant at the zoo.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">an</div>
+                                        <div class="quiz-option">a</div>
+                                        <div class="quiz-option">the</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>He goes to ___ school every day.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">a</div>
+                                        <div class="quiz-option">an</div>
+                                        <div class="quiz-option">the</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>Can you play ___ guitar?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">a</div>
+                                        <div class="quiz-option">the</div>
+                                        <div class="quiz-option">an</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>___ moon is beautiful tonight.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">The</div>
+                                        <div class="quiz-option">A</div>
+                                        <div class="quiz-option">An</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>She wants to be ___ astronaut.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">a</div>
+                                        <div class="quiz-option">the</div>
+                                        <div class="quiz-option">an</div>
+                                        <div class="quiz-option">—</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('articles')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('articles')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- МЕСТОИМЕНИЯ -->
+                <div class="tab-content" id="pronouns">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">👤 Pronouns / Местоимения</span>
+                        <div class="topic-section">
+                            <h2>👤 Местоимения (Pronouns)</h2>
+                            
+                            <h3>Личные местоимения</h3>
+                            <div class="explanation">
+                                <p>Заменяют существительные и отвечают на вопрос "кто?" или "что?".</p>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Лицо</th>
+                                    <th>Подлежащее</th>
+                                    <th>Дополнение</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>1-е ед.</td>
+                                    <td>I</td>
+                                    <td>me</td>
+                                    <td>I love cats. / She loves me.</td>
+                                </tr>
+                                <tr>
+                                    <td>2-е</td>
+                                    <td>you</td>
+                                    <td>you</td>
+                                    <td>You are nice. / I see you.</td>
+                                </tr>
+                                <tr>
+                                    <td>3-е ед. (м)</td>
+                                    <td>he</td>
+                                    <td>him</td>
+                                    <td>He runs. / I know him.</td>
+                                </tr>
+                                <tr>
+                                    <td>3-е ед. (ж)</td>
+                                    <td>she</td>
+                                    <td>her</td>
+                                    <td>She sings. / Call her.</td>
+                                </tr>
+                                <tr>
+                                    <td>3-е ед. (ср)</td>
+                                    <td>it</td>
+                                    <td>it</td>
+                                    <td>It works. / I see it.</td>
+                                </tr>
+                                <tr>
+                                    <td>1-е мн.</td>
+                                    <td>we</td>
+                                    <td>us</td>
+                                    <td>We play. / Join us.</td>
+                                </tr>
+                                <tr>
+                                    <td>3-е мн.</td>
+                                    <td>they</td>
+                                    <td>them</td>
+                                    <td>They run. / Help them.</td>
+                                </tr>
+                            </table>
+
+                            <h3>Притяжательные местоимения</h3>
+                            <div class="explanation">
+                                <p>Показывают принадлежность: мой, твой, его, её и т.д.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">my book</span>
+                                    <span class="ru">моя книга</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">your pen</span>
+                                    <span class="ru">твоя ручка</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">his car</span>
+                                    <span class="ru">его машина</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">her dress</span>
+                                    <span class="ru">её платье</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">our house</span>
+                                    <span class="ru">наш дом</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">their school</span>
+                                    <span class="ru">их школа</span>
+                                </div>
+                            </div>
+
+                            <h3>Возвратные местоимения</h3>
+                            <div class="explanation">
+                                <p>myself, yourself, himself, herself, itself, ourselves, yourselves, themselves</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I did it myself.</span>
+                                    <span class="ru">Я сделал это сам.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">She looks at herself.</span>
+                                    <span class="ru">Она смотрит на себя.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">They enjoyed themselves.</span>
+                                    <span class="ru">Они хорошо провели время.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="pronouns">
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>___ am a student.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">He</div>
+                                        <div class="quiz-option">She</div>
+                                        <div class="quiz-option">I</div>
+                                        <div class="quiz-option">They</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>This is ___ book. (моя)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">me</div>
+                                        <div class="quiz-option">my</div>
+                                        <div class="quiz-option">I</div>
+                                        <div class="quiz-option">mine</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>He did the homework ___. (сам)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">myself</div>
+                                        <div class="quiz-option">yourself</div>
+                                        <div class="quiz-option">herself</div>
+                                        <div class="quiz-option">himself</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>___ are my best friends.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">They</div>
+                                        <div class="quiz-option">Them</div>
+                                        <div class="quiz-option">Their</div>
+                                        <div class="quiz-option">Theirs</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>Can you help ___?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">I</div>
+                                        <div class="quiz-option">me</div>
+                                        <div class="quiz-option">my</div>
+                                        <div class="quiz-option">mine</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>___ house is very big. (их)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">They</div>
+                                        <div class="quiz-option">Their</div>
+                                        <div class="quiz-option">Them</div>
+                                        <div class="quiz-option">Theirs</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>We enjoyed ___ at the party.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">ourselves</div>
+                                        <div class="quiz-option">us</div>
+                                        <div class="quiz-option">our</div>
+                                        <div class="quiz-option">ours</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>She loves ___ cat very much.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">she</div>
+                                        <div class="quiz-option">her's</div>
+                                        <div class="quiz-option">hers</div>
+                                        <div class="quiz-option">her</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>___ is raining outside.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">He</div>
+                                        <div class="quiz-option">It</div>
+                                        <div class="quiz-option">She</div>
+                                        <div class="quiz-option">They</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>They did it all by ___. (сами)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">themself</div>
+                                        <div class="quiz-option">them</div>
+                                        <div class="quiz-option">themselves</div>
+                                        <div class="quiz-option">their</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('pronouns')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('pronouns')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПРИЛАГАТЕЛЬНЫЕ -->
+                <div class="tab-content" id="adjectives">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">🎨 Adjectives / Прилагательные</span>
+                        <div class="topic-section">
+                            <h2>🎨 Прилагательные (Adjectives)</h2>
+                            
+                            <h3>Степени сравнения</h3>
+                            <div class="explanation">
+                                <p>Прилагательные имеют три степени сравнения: положительная, сравнительная и превосходная.</p>
+                                <div class="tip-box">
+                                    <strong>💡 Правило:</strong> Короткие слова → -er / -est. Длинные слова → more / the most.
+                                </div>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Положительная</th>
+                                    <th>Сравнительная</th>
+                                    <th>Превосходная</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>big</td>
+                                    <td>bigger</td>
+                                    <td>the biggest</td>
+                                    <td>This box is bigger.</td>
+                                </tr>
+                                <tr>
+                                    <td>small</td>
+                                    <td>smaller</td>
+                                    <td>the smallest</td>
+                                    <td>The smallest cat.</td>
+                                </tr>
+                                <tr>
+                                    <td>happy</td>
+                                    <td>happier</td>
+                                    <td>the happiest</td>
+                                    <td>The happiest day!</td>
+                                </tr>
+                                <tr>
+                                    <td>good</td>
+                                    <td>better</td>
+                                    <td>the best</td>
+                                    <td>You are the best!</td>
+                                </tr>
+                                <tr>
+                                    <td>bad</td>
+                                    <td>worse</td>
+                                    <td>the worst</td>
+                                    <td>The worst movie.</td>
+                                </tr>
+                                <tr>
+                                    <td>beautiful</td>
+                                    <td>more beautiful</td>
+                                    <td>the most beautiful</td>
+                                    <td>The most beautiful flower.</td>
+                                </tr>
+                            </table>
+
+                            <h3>Конструкции сравнения</h3>
+                            <div class="explanation">
+                                <p><span class="highlight">as...as</span> (такой же... как), <span class="highlight">not so...as</span> (не такой... как)</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">He is as tall as his brother.</span>
+                                    <span class="ru">Он такого же роста, как его брат.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">She is not so old as me.</span>
+                                    <span class="ru">Она не такая взрослая, как я.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="adjectives">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>Сравнительная степень "big"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">biger</div>
+                                        <div class="quiz-option">bigger</div>
+                                        <div class="quiz-option">more big</div>
+                                        <div class="quiz-option">biggest</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>Превосходная степень "good"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">goodest</div>
+                                        <div class="quiz-option">better</div>
+                                        <div class="quiz-option">the best</div>
+                                        <div class="quiz-option">most good</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>"This is ___ book I've ever read."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">the most interesting</div>
+                                        <div class="quiz-option">more interesting</div>
+                                        <div class="quiz-option">interestinger</div>
+                                        <div class="quiz-option">the interestingest</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>"He is ___ his brother." (такой же высокий)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">as tall as</div>
+                                        <div class="quiz-option">taller as</div>
+                                        <div class="quiz-option">the tallest</div>
+                                        <div class="quiz-option">more tall</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>Превосходная степень "bad"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">baddest</div>
+                                        <div class="quiz-option">more bad</div>
+                                        <div class="quiz-option">badder</div>
+                                        <div class="quiz-option">the worst</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>"My house is ___ than yours."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">smaller</div>
+                                        <div class="quiz-option">smallest</div>
+                                        <div class="quiz-option">more small</div>
+                                        <div class="quiz-option">small</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>"She is ___ girl in the class."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">beautiful</div>
+                                        <div class="quiz-option">more beautiful</div>
+                                        <div class="quiz-option">the most beautiful</div>
+                                        <div class="quiz-option">beautifullest</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>Сравнительная степень "far"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">farer</div>
+                                        <div class="quiz-option">farther / further</div>
+                                        <div class="quiz-option">more far</div>
+                                        <div class="quiz-option">farest</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>"This test was ___ than the last one."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">easier</div>
+                                        <div class="quiz-option">easyer</div>
+                                        <div class="quiz-option">more easy</div>
+                                        <div class="quiz-option">easiest</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"He is the ___ student in school."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">good</div>
+                                        <div class="quiz-option">better</div>
+                                        <div class="quiz-option">goodest</div>
+                                        <div class="quiz-option">best</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('adjectives')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('adjectives')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВРЕМЕНА ГЛАГОЛА -->
+                <div class="tab-content" id="tenses">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">⏰ Tenses / Времена</span>
+                        <div class="topic-section">
+                            <h2>⏰ Времена глагола (Tenses)</h2>
+                            
+                            <h3>Present Simple</h3>
+                            <div class="explanation">
+                                <p>Используется для регулярных действий, фактов. Для he/she/it добавляем -s/-es.</p>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Тип</th>
+                                    <th>Формула</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>Утверждение</td>
+                                    <td>I/You/We/They + V<br>He/She/It + V-s</td>
+                                    <td>I play. / He plays.</td>
+                                </tr>
+                                <tr>
+                                    <td>Отрицание</td>
+                                    <td>don't / doesn't + V</td>
+                                    <td>I don't play.</td>
+                                </tr>
+                                <tr>
+                                    <td>Вопрос</td>
+                                    <td>Do / Does + subj + V?</td>
+                                    <td>Do you play?</td>
+                                </tr>
+                            </table>
+
+                            <h3>Past Simple</h3>
+                            <div class="explanation">
+                                <p>Действия в прошлом. Правильные: +ed, неправильные — 2-я форма.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I played yesterday.</span>
+                                    <span class="ru">Я играл вчера.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">I went to school.</span>
+                                    <span class="ru">Я ходил в школу.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">Did you see him?</span>
+                                    <span class="ru">Ты видел его?</span>
+                                </div>
+                            </div>
+
+                            <h3>Future Simple</h3>
+                            <div class="explanation">
+                                <p>Действия в будущем: will + глагол.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I will go tomorrow.</span>
+                                    <span class="ru">Я пойду завтра.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">Will you help me?</span>
+                                    <span class="ru">Ты поможешь мне?</span>
+                                </div>
+                            </div>
+
+                            <h3>Present Continuous</h3>
+                            <div class="explanation">
+                                <p>Действия сейчас: am/is/are + глагол-ing.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I am reading now.</span>
+                                    <span class="ru">Я читаю сейчас.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">She is sleeping.</span>
+                                    <span class="ru">Она спит.</span>
+                                </div>
+                            </div>
+
+                            <h3>Past Continuous</h3>
+                            <div class="explanation">
+                                <p>Действия в момент в прошлом: was/were + глагол-ing.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I was doing homework at 6 pm.</span>
+                                    <span class="ru">Я делал домашку в 6 вечера.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">They were playing when I came.</span>
+                                    <span class="ru">Они играли, когда я пришёл.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="tenses">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>He ___ to school every day.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">go</div>
+                                        <div class="quiz-option">goes</div>
+                                        <div class="quiz-option">going</div>
+                                        <div class="quiz-option">went</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>Yesterday I ___ a movie.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">watch</div>
+                                        <div class="quiz-option">watches</div>
+                                        <div class="quiz-option">watched</div>
+                                        <div class="quiz-option">will watch</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>Look! She ___ now.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">is dancing</div>
+                                        <div class="quiz-option">dances</div>
+                                        <div class="quiz-option">danced</div>
+                                        <div class="quiz-option">will dance</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>They ___ football every Saturday.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">is playing</div>
+                                        <div class="quiz-option">played</div>
+                                        <div class="quiz-option">will play</div>
+                                        <div class="quiz-option">play</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>___ you like ice cream?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Does</div>
+                                        <div class="quiz-option">Do</div>
+                                        <div class="quiz-option">Are</div>
+                                        <div class="quiz-option">Is</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>She ___ her homework now.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">is doing</div>
+                                        <div class="quiz-option">does</div>
+                                        <div class="quiz-option">did</div>
+                                        <div class="quiz-option">will do</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>I ___ visit my grandma tomorrow.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">am</div>
+                                        <div class="quiz-option">do</div>
+                                        <div class="quiz-option">will</div>
+                                        <div class="quiz-option">did</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>He ___ not like coffee.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">do</div>
+                                        <div class="quiz-option">does</div>
+                                        <div class="quiz-option">is</div>
+                                        <div class="quiz-option">are</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>We ___ to the cinema last week.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">went</div>
+                                        <div class="quiz-option">go</div>
+                                        <div class="quiz-option">gone</div>
+                                        <div class="quiz-option">going</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>___ she studying at the moment?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Do</div>
+                                        <div class="quiz-option">Does</div>
+                                        <div class="quiz-option">Did</div>
+                                        <div class="quiz-option">Is</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('tenses')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('tenses')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRESENT PERFECT -->
+                <div class="tab-content" id="perfect">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">✨ Present Perfect</span>
+                        <div class="topic-section">
+                            <h2>✨ Present Perfect</h2>
+                            
+                            <h3>Образование</h3>
+                            <div class="explanation">
+                                <p>have/has + V3 (причастие прошедшего времени)</p>
+                                <div class="tip-box">
+                                    <strong>💡 Формула:</strong> have/has + V3
+                                </div>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Тип</th>
+                                    <th>Формула</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>Утверждение</td>
+                                    <td>have/has + V3</td>
+                                    <td>I have finished.</td>
+                                </tr>
+                                <tr>
+                                    <td>Отрицание</td>
+                                    <td>haven't/hasn't + V3</td>
+                                    <td>I haven't seen.</td>
+                                </tr>
+                                <tr>
+                                    <td>Вопрос</td>
+                                    <td>Have/Has + subj + V3?</td>
+                                    <td>Have you finished?</td>
+                                </tr>
+                            </table>
+
+                            <h3>Когда используется</h3>
+                            <div class="explanation">
+                                <ul style="margin-left: 30px; margin-top: 15px; line-height: 2;">
+                                    <li>Действие завершилось, но важен результат</li>
+                                    <li>Действие в неопределённое время</li>
+                                    <li>Действие продолжается до сих пор</li>
+                                </ul>
+                            </div>
+
+                            <h3>Слова-маркеры</h3>
+                            <div class="examples">
+                                <h4>🌟 Маркеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">already</span>
+                                    <span class="ru">уже</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">yet</span>
+                                    <span class="ru">уже, ещё</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">just</span>
+                                    <span class="ru">только что</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">ever</span>
+                                    <span class="ru">когда-либо</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">never</span>
+                                    <span class="ru">никогда</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">since</span>
+                                    <span class="ru">с</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">for</span>
+                                    <span class="ru">в течение</span>
+                                </div>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I have already done my homework.</span>
+                                    <span class="ru">Я уже сделал домашку.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">Have you ever been to London?</span>
+                                    <span class="ru">Ты был в Лондоне?</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">She has just arrived.</span>
+                                    <span class="ru">Она только что приехала.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">I have known him since 2020.</span>
+                                    <span class="ru">Я знаю его с 2020.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="perfect">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>"I ___ my homework already."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">have finish</div>
+                                        <div class="quiz-option">have finished</div>
+                                        <div class="quiz-option">has finished</div>
+                                        <div class="quiz-option">finished</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>"___ you ever been to Paris?"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Have</div>
+                                        <div class="quiz-option">Has</div>
+                                        <div class="quiz-option">Did</div>
+                                        <div class="quiz-option">Do</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>"She ___ just arrived."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">have</div>
+                                        <div class="quiz-option">is</div>
+                                        <div class="quiz-option">has</div>
+                                        <div class="quiz-option">was</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>"We haven't finished ___."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">already</div>
+                                        <div class="quiz-option">yet</div>
+                                        <div class="quiz-option">just</div>
+                                        <div class="quiz-option">ever</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>"I have known him ___ 2020."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">since</div>
+                                        <div class="quiz-option">for</div>
+                                        <div class="quiz-option">from</div>
+                                        <div class="quiz-option">in</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>"They have lived here ___ 5 years."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">since</div>
+                                        <div class="quiz-option">from</div>
+                                        <div class="quiz-option">in</div>
+                                        <div class="quiz-option">for</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>"He ___ never been to America."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">have</div>
+                                        <div class="quiz-option">has</div>
+                                        <div class="quiz-option">is</div>
+                                        <div class="quiz-option">was</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>Выбери Present Perfect:</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">I have seen this film.</div>
+                                        <div class="quiz-option">I saw this film yesterday.</div>
+                                        <div class="quiz-option">I see this film now.</div>
+                                        <div class="quiz-option">I will see this film.</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>"___ she finished her work?"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Do</div>
+                                        <div class="quiz-option">Did</div>
+                                        <div class="quiz-option">Has</div>
+                                        <div class="quiz-option">Is</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"I ___ my keys. I can't open the door."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">lost</div>
+                                        <div class="quiz-option">have lost</div>
+                                        <div class="quiz-option">lose</div>
+                                        <div class="quiz-option">will lose</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('perfect')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('perfect')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PASSIVE VOICE -->
+                <div class="tab-content" id="passive">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">🔄 Passive Voice</span>
+                        <div class="topic-section">
+                            <h2>🔄 Passive Voice</h2>
+                            
+                            <h3>Что такое Passive Voice?</h3>
+                            <div class="explanation">
+                                <p>Подлежащее не выполняет действие, а подвергается ему.</p>
+                                <div class="tip-box">
+                                    <strong>💡 Формула:</strong> be + V3
+                                </div>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Время</th>
+                                    <th>Формула</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>Present Simple</td>
+                                    <td>am/is/are + V3</td>
+                                    <td>The book is read.</td>
+                                </tr>
+                                <tr>
+                                    <td>Past Simple</td>
+                                    <td>was/were + V3</td>
+                                    <td>The book was read.</td>
+                                </tr>
+                                <tr>
+                                    <td>Future Simple</td>
+                                    <td>will be + V3</td>
+                                    <td>The book will be read.</td>
+                                </tr>
+                                <tr>
+                                    <td>Present Perfect</td>
+                                    <td>have/has been + V3</td>
+                                    <td>The book has been read.</td>
+                                </tr>
+                            </table>
+
+                            <h3>Когда используется</h3>
+                            <div class="explanation">
+                                <ul style="margin-left: 30px; margin-top: 15px; line-height: 2;">
+                                    <li>Исполнитель неизвестен</li>
+                                    <li>Исполнитель не важен</li>
+                                    <li>Важно действие или объект</li>
+                                </ul>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">The house was built in 1990.</span>
+                                    <span class="ru">Дом был построен в 1990.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">English is spoken here.</span>
+                                    <span class="ru">Здесь говорят по-английски.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">The letter will be sent tomorrow.</span>
+                                    <span class="ru">Письмо будет отправлено.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">My bag has been stolen!</span>
+                                    <span class="ru">Мою сумку украли!</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="passive">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>"The book ___ by students."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">is readed</div>
+                                        <div class="quiz-option">is read</div>
+                                        <div class="quiz-option">reads</div>
+                                        <div class="quiz-option">reading</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>"This house ___ in 1990."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">was built</div>
+                                        <div class="quiz-option">built</div>
+                                        <div class="quiz-option">is built</div>
+                                        <div class="quiz-option">has built</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>"The letter ___ tomorrow."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">will send</div>
+                                        <div class="quiz-option">is sent</div>
+                                        <div class="quiz-option">will be sent</div>
+                                        <div class="quiz-option">sends</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>"English ___ here."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">speaks</div>
+                                        <div class="quiz-option">is spoken</div>
+                                        <div class="quiz-option">spoken</div>
+                                        <div class="quiz-option">speaking</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>"My bag ___ stolen!"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">has been</div>
+                                        <div class="quiz-option">have been</div>
+                                        <div class="quiz-option">was be</div>
+                                        <div class="quiz-option">is been</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>"The windows ___ every week."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">clean</div>
+                                        <div class="quiz-option">cleaned</div>
+                                        <div class="quiz-option">are cleaning</div>
+                                        <div class="quiz-option">are cleaned</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>Passive Voice используется, когда:</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">важно кто делает</div>
+                                        <div class="quiz-option">важно что делается</div>
+                                        <div class="quiz-option">действие в будущем</div>
+                                        <div class="quiz-option">действие в настоящем</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>"The cake ___ by my mom."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">was made</div>
+                                        <div class="quiz-option">made</div>
+                                        <div class="quiz-option">makes</div>
+                                        <div class="quiz-option">is make</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>Формула Passive Voice:</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">have + V3</div>
+                                        <div class="quiz-option">will + V</div>
+                                        <div class="quiz-option">be + V3</div>
+                                        <div class="quiz-option">is + V-ing</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"The game ___ due to rain."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">cancelled</div>
+                                        <div class="quiz-option">was cancelled</div>
+                                        <div class="quiz-option">is cancelling</div>
+                                        <div class="quiz-option">has cancel</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('passive')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('passive')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONDITIONALS -->
+                <div class="tab-content" id="conditionals">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">🔀 Conditionals</span>
+                        <div class="topic-section">
+                            <h2>🔀 Условные предложения</h2>
+                            
+                            <h3>Conditional 0</h3>
+                            <div class="explanation">
+                                <p>Факты, законы природы. If + Present Simple, Present Simple</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">If you heat ice, it melts.</span>
+                                    <span class="ru">Если нагреть лёд, он тает.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">If it rains, the grass gets wet.</span>
+                                    <span class="ru">Если идёт дождь, трава мокнет.</span>
+                                </div>
+                            </div>
+
+                            <h3>Conditional 1</h3>
+                            <div class="explanation">
+                                <p>Реальные ситуации в будущем. If + Present Simple, will + V</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">If it rains, I will stay at home.</span>
+                                    <span class="ru">Если пойдёт дождь, я останусь дома.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">If you study hard, you will pass.</span>
+                                    <span class="ru">Если будешь учиться, сдашь.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">She will be happy if you call.</span>
+                                    <span class="ru">Она будет счастлива, если позвонишь.</span>
+                                </div>
+                            </div>
+
+                            <div class="tip-box">
+                                <strong>💡 Важно:</strong> После if НЕ используется will!
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Тип</th>
+                                    <th>Условие (if)</th>
+                                    <th>Результат</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>Conditional 0</td>
+                                    <td>Present Simple</td>
+                                    <td>Present Simple</td>
+                                    <td>If you heat water, it boils.</td>
+                                </tr>
+                                <tr>
+                                    <td>Conditional 1</td>
+                                    <td>Present Simple</td>
+                                    <td>will + V</td>
+                                    <td>If it rains, I will stay.</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="conditionals">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>"If you heat ice, it ___."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">will melt</div>
+                                        <div class="quiz-option">melts</div>
+                                        <div class="quiz-option">melted</div>
+                                        <div class="quiz-option">melting</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>"If it rains, I ___ at home."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">will stay</div>
+                                        <div class="quiz-option">stay</div>
+                                        <div class="quiz-option">stayed</div>
+                                        <div class="quiz-option">staying</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>"If you study hard, you ___ the exam."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">pass</div>
+                                        <div class="quiz-option">passed</div>
+                                        <div class="quiz-option">will pass</div>
+                                        <div class="quiz-option">passing</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>После "if" в Conditional 1:</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">will + V</div>
+                                        <div class="quiz-option">Present Simple</div>
+                                        <div class="quiz-option">Past Simple</div>
+                                        <div class="quiz-option">Continuous</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>"She will be happy if you ___ her."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">call</div>
+                                        <div class="quiz-option">will call</div>
+                                        <div class="quiz-option">called</div>
+                                        <div class="quiz-option">calling</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>"If we hurry, we ___ the bus."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">catch</div>
+                                        <div class="quiz-option">caught</div>
+                                        <div class="quiz-option">catching</div>
+                                        <div class="quiz-option">will catch</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>Conditional 0 для:</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">будущих событий</div>
+                                        <div class="quiz-option">фактов и истин</div>
+                                        <div class="quiz-option">прошлых событий</div>
+                                        <div class="quiz-option">мечтаний</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>"If plants don't get water, they ___."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">die</div>
+                                        <div class="quiz-option">will die</div>
+                                        <div class="quiz-option">died</div>
+                                        <div class="quiz-option">dying</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>Запятая: "I will call if I arrive"?</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Да, всегда</div>
+                                        <div class="quiz-option">Да, перед if</div>
+                                        <div class="quiz-option">Нет</div>
+                                        <div class="quiz-option">Зависит</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"If he ___ come, we will start."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">will not</div>
+                                        <div class="quiz-option">doesn't</div>
+                                        <div class="quiz-option">not</div>
+                                        <div class="quiz-option">didn't</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('conditionals')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('conditionals')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REPORTED SPEECH -->
+                <div class="tab-content" id="reported">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">💬 Reported Speech</span>
+                        <div class="topic-section">
+                            <h2>💬 Косвенная речь</h2>
+                            
+                            <h3>Что такое косвенная речь?</h3>
+                            <div class="explanation">
+                                <p>Передача чужих слов без кавычек.</p>
+                                <div class="tip-box">
+                                    <strong>💡 Прямая:</strong> He said, "I am tired."<br>
+                                    <strong>Косвенная:</strong> He said that he was tired.
+                                </div>
+                            </div>
+
+                            <h3>Согласование времён</h3>
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Прямая речь</th>
+                                    <th>Косвенная речь</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>Present Simple</td>
+                                    <td>Past Simple</td>
+                                    <td>"I like" → He said he liked.</td>
+                                </tr>
+                                <tr>
+                                    <td>Present Continuous</td>
+                                    <td>Past Continuous</td>
+                                    <td>"I am reading" → He was reading.</td>
+                                </tr>
+                                <tr>
+                                    <td>Past Simple</td>
+                                    <td>Past Perfect</td>
+                                    <td>"I went" → He had gone.</td>
+                                </tr>
+                                <tr>
+                                    <td>will</td>
+                                    <td>would</td>
+                                    <td>"I will" → He would.</td>
+                                </tr>
+                                <tr>
+                                    <td>can</td>
+                                    <td>could</td>
+                                    <td>"I can" → He could.</td>
+                                </tr>
+                                <tr>
+                                    <td>must</td>
+                                    <td>had to</td>
+                                    <td>"I must" → He had to.</td>
+                                </tr>
+                            </table>
+
+                            <h3>Изменение указателей</h3>
+                            <div class="examples">
+                                <h4>🌟 Изменения:</h4>
+                                <div class="example-item">
+                                    <span class="eng">now → then</span>
+                                    <span class="ru">теперь → тогда</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">today → that day</span>
+                                    <span class="ru">сегодня → в тот день</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">yesterday → the day before</span>
+                                    <span class="ru">вчера → накануне</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">tomorrow → the next day</span>
+                                    <span class="ru">завтра → на следующий день</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">here → there</span>
+                                    <span class="ru">здесь → там</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">this → that</span>
+                                    <span class="ru">этот → тот</span>
+                                </div>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">"I am busy" → He said he was busy.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">"I will come" → He said he would come.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">"I saw her yesterday" → He had seen her the day before.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="reported">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>"I am tired" → He said he ___ tired.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">am</div>
+                                        <div class="quiz-option">was</div>
+                                        <div class="quiz-option">is</div>
+                                        <div class="quiz-option">were</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>"I will come" → He said he ___ come.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">would</div>
+                                        <div class="quiz-option">will</div>
+                                        <div class="quiz-option">can</div>
+                                        <div class="quiz-option">could</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>"I can swim" → He said he ___ swim.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">can</div>
+                                        <div class="quiz-option">will</div>
+                                        <div class="quiz-option">could</div>
+                                        <div class="quiz-option">may</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>"I live here" → He said he lived ___.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">here</div>
+                                        <div class="quiz-option">there</div>
+                                        <div class="quiz-option">everywhere</div>
+                                        <div class="quiz-option">where</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>"I saw her yesterday" → He had seen her ___.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">the day before</div>
+                                        <div class="quiz-option">yesterday</div>
+                                        <div class="quiz-option">tomorrow</div>
+                                        <div class="quiz-option">now</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>"We are happy" → They said they ___ happy.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">are</div>
+                                        <div class="quiz-option">will be</div>
+                                        <div class="quiz-option">have been</div>
+                                        <div class="quiz-option">were</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>"Where do you live?" → He asked where ___.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">do I live</div>
+                                        <div class="quiz-option">I lived</div>
+                                        <div class="quiz-option">did I live</div>
+                                        <div class="quiz-option">I live</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>"I must go" → He said he ___ go.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">had to</div>
+                                        <div class="quiz-option">must</div>
+                                        <div class="quiz-option">have to</div>
+                                        <div class="quiz-option">should</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>"Are you tired?" → She asked ___ I was tired.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">that</div>
+                                        <div class="quiz-option">what</div>
+                                        <div class="quiz-option">if</div>
+                                        <div class="quiz-option">where</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"I like cats" → He said he ___ cats.</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">like</div>
+                                        <div class="quiz-option">liked</div>
+                                        <div class="quiz-option">will like</div>
+                                        <div class="quiz-option">liking</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('reported')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('reported')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- МОДАЛЬНЫЕ ГЛАГОЛЫ -->
+                <div class="tab-content" id="modals">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">💪 Modal Verbs</span>
+                        <div class="topic-section">
+                            <h2>💪 Модальные глаголы</h2>
+                            
+                            <h3>Can / Could</h3>
+                            <div class="explanation">
+                                <p>Can — умение в настоящем. Could — в прошлом или вежливая просьба.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I can swim.</span>
+                                    <span class="ru">Я умею плавать.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">Could you help me?</span>
+                                    <span class="ru">Не могли бы помочь?</span>
+                                </div>
+                            </div>
+
+                            <h3>Must / Have to</h3>
+                            <div class="explanation">
+                                <p>Must — личная обязанность. Have to — внешняя необходимость.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I must do homework.</span>
+                                    <span class="ru">Я должен сделать домашку.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">I have to go to school.</span>
+                                    <span class="ru">Мне нужно идти в школу.</span>
+                                </div>
+                            </div>
+
+                            <h3>Should</h3>
+                            <div class="explanation">
+                                <p>Совет, рекомендация: "следует", "стоит"</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">You should study more.</span>
+                                    <span class="ru">Тебе следует больше учиться.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">He should see a doctor.</span>
+                                    <span class="ru">Ему стоит обратиться к врачу.</span>
+                                </div>
+                            </div>
+
+                            <h3>May / Might</h3>
+                            <div class="explanation">
+                                <p>Разрешение или возможность. Might — меньшая вероятность.</p>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Глагол</th>
+                                    <th>Значение</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>can</td>
+                                    <td>мочь, уметь</td>
+                                    <td>I can speak English.</td>
+                                </tr>
+                                <tr>
+                                    <td>could</td>
+                                    <td>мог (в прошлом)</td>
+                                    <td>I could swim at 5.</td>
+                                </tr>
+                                <tr>
+                                    <td>must</td>
+                                    <td>должен</td>
+                                    <td>You must study.</td>
+                                </tr>
+                                <tr>
+                                    <td>have to</td>
+                                    <td>приходится</td>
+                                    <td>I have to work.</td>
+                                </tr>
+                                <tr>
+                                    <td>should</td>
+                                    <td>следует</td>
+                                    <td>You should rest.</td>
+                                </tr>
+                                <tr>
+                                    <td>may</td>
+                                    <td>можно, возможно</td>
+                                    <td>May I help you?</td>
+                                </tr>
+                                <tr>
+                                    <td>might</td>
+                                    <td>возможно</td>
+                                    <td>It might rain.</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="modals">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>"I ___ swim very well."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">must</div>
+                                        <div class="quiz-option">can</div>
+                                        <div class="quiz-option">have to</div>
+                                        <div class="quiz-option">may</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>"You ___ finish your homework."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">can</div>
+                                        <div class="quiz-option">may</div>
+                                        <div class="quiz-option">must</div>
+                                        <div class="quiz-option">could</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>"___ I open the window?" (вежливо)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">May</div>
+                                        <div class="quiz-option">Must</div>
+                                        <div class="quiz-option">Have to</div>
+                                        <div class="quiz-option">Should</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>"She ___ speak three languages."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">must</div>
+                                        <div class="quiz-option">have to</div>
+                                        <div class="quiz-option">may</div>
+                                        <div class="quiz-option">can</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>"You ___ be late for school."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">can</div>
+                                        <div class="quiz-option">mustn't</div>
+                                        <div class="quiz-option">may</div>
+                                        <div class="quiz-option">could</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>"I ___ go to the doctor yesterday."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">had to</div>
+                                        <div class="quiz-option">have to</div>
+                                        <div class="quiz-option">must</div>
+                                        <div class="quiz-option">can</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>"___ you help me with this?"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Must</div>
+                                        <div class="quiz-option">Have to</div>
+                                        <div class="quiz-option">Can</div>
+                                        <div class="quiz-option">May</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>"He ___ wear a uniform at school."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">can</div>
+                                        <div class="quiz-option">has to</div>
+                                        <div class="quiz-option">may</div>
+                                        <div class="quiz-option">could</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>"It ___ rain later." (возможно)</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">may</div>
+                                        <div class="quiz-option">must</div>
+                                        <div class="quiz-option">have to</div>
+                                        <div class="quiz-option">can't</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"When I was 5, I ___ read."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">can</div>
+                                        <div class="quiz-option">must</div>
+                                        <div class="quiz-option">may</div>
+                                        <div class="quiz-option">could</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('modals')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('modals')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КОЛИЧЕСТВЕННЫЕ ВЫРАЖЕНИЯ -->
+                <div class="tab-content" id="quantifiers">
+                    <div class="content-wrapper">
+                        <span class="topic-badge">🔢 Quantifiers</span>
+                        <div class="topic-section">
+                            <h2>🔢 Количественные выражения</h2>
+                            
+                            <h3>There is / There are</h3>
+                            <div class="explanation">
+                                <p>There is — единственное число. There are — множественное.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">There is a cat in the room.</span>
+                                    <span class="ru">В комнате есть кошка.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">There are three books.</span>
+                                    <span class="ru">Там три книги.</span>
+                                </div>
+                            </div>
+
+                            <h3>Some / Any</h3>
+                            <div class="explanation">
+                                <p>Some — утверждения. Any — отрицания и вопросы.</p>
+                            </div>
+
+                            <div class="examples">
+                                <h4>🌟 Примеры:</h4>
+                                <div class="example-item">
+                                    <span class="eng">I have some money.</span>
+                                    <span class="ru">У меня есть деньги.</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">Do you have any questions?</span>
+                                    <span class="ru">Есть вопросы?</span>
+                                </div>
+                                <div class="example-item">
+                                    <span class="eng">I don't have any time.</span>
+                                    <span class="ru">У меня нет времени.</span>
+                                </div>
+                            </div>
+
+                            <h3>Much / Many / A lot of</h3>
+                            <div class="explanation">
+                                <p>Much — неисчисляемые. Many — исчисляемые. A lot of — универсальное.</p>
+                            </div>
+
+                            <h3>Few / A few / Little / A little</h3>
+                            <div class="explanation">
+                                <ul style="margin-left: 30px; margin-top: 15px; line-height: 2;">
+                                    <li><span class="highlight">a few</span> — несколько (исчисляемые, +)</li>
+                                    <li><span class="highlight">few</span> — мало (исчисляемые, -)</li>
+                                    <li><span class="highlight">a little</span> — немного (неисчисляемые, +)</li>
+                                    <li><span class="highlight">little</span> — мало (неисчисляемые, -)</li>
+                                </ul>
+                            </div>
+
+                            <table class="grammar-table">
+                                <tr>
+                                    <th>Выражение</th>
+                                    <th>С чем</th>
+                                    <th>Пример</th>
+                                </tr>
+                                <tr>
+                                    <td>much</td>
+                                    <td>неисчисляемые</td>
+                                    <td>How much water?</td>
+                                </tr>
+                                <tr>
+                                    <td>many</td>
+                                    <td>исчисляемые</td>
+                                    <td>How many books?</td>
+                                </tr>
+                                <tr>
+                                    <td>a lot of</td>
+                                    <td>любые</td>
+                                    <td>I have a lot of friends.</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="quiz-section">
+                            <h3>🎮 Квиз: Проверь себя!</h3>
+                            <div class="quiz-header">
+                                <div class="quiz-progress">Вопрос <span class="current-q">1</span> из 10</div>
+                                <div class="quiz-score">⭐ <span class="current-score">0</span></div>
+                            </div>
+                            <div class="quiz-container" data-topic="quantifiers">
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 1/10</span>
+                                    <p>"___ there a pen on the table?"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">Are</div>
+                                        <div class="quiz-option">Is</div>
+                                        <div class="quiz-option">Have</div>
+                                        <div class="quiz-option">Has</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 2/10</span>
+                                    <p>"I don't have ___ money."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">some</div>
+                                        <div class="quiz-option">many</div>
+                                        <div class="quiz-option">any</div>
+                                        <div class="quiz-option">a</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 3/10</span>
+                                    <p>"How ___ books do you have?"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">many</div>
+                                        <div class="quiz-option">much</div>
+                                        <div class="quiz-option">any</div>
+                                        <div class="quiz-option">some</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 4/10</span>
+                                    <p>"There ___ three cats."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">is</div>
+                                        <div class="quiz-option">are</div>
+                                        <div class="quiz-option">has</div>
+                                        <div class="quiz-option">have</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 5/10</span>
+                                    <p>"How ___ water do you drink?"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">many</div>
+                                        <div class="quiz-option">any</div>
+                                        <div class="quiz-option">some</div>
+                                        <div class="quiz-option">much</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 6/10</span>
+                                    <p>"I have ___ friends."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">a lot of</div>
+                                        <div class="quiz-option">much</div>
+                                        <div class="quiz-option">any</div>
+                                        <div class="quiz-option">little</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="2">
+                                    <span class="question-number">Вопрос 7/10</span>
+                                    <p>"Would you like ___ tea?"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">any</div>
+                                        <div class="quiz-option">many</div>
+                                        <div class="quiz-option">some</div>
+                                        <div class="quiz-option">much</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="1">
+                                    <span class="question-number">Вопрос 8/10</span>
+                                    <p>"There isn't ___ milk."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">many</div>
+                                        <div class="quiz-option">much</div>
+                                        <div class="quiz-option">some</div>
+                                        <div class="quiz-option">a</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="0">
+                                    <span class="question-number">Вопрос 9/10</span>
+                                    <p>"I have ___ time. (немного)"</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">a little</div>
+                                        <div class="quiz-option">little</div>
+                                        <div class="quiz-option">a few</div>
+                                        <div class="quiz-option">few</div>
+                                    </div>
+                                </div>
+                                <div class="quiz-question" data-answer="3">
+                                    <span class="question-number">Вопрос 10/10</span>
+                                    <p>"I don't have ___ questions."</p>
+                                    <div class="quiz-options">
+                                        <div class="quiz-option">some</div>
+                                        <div class="quiz-option">much</div>
+                                        <div class="quiz-option">a</div>
+                                        <div class="quiz-option">any</div>
+                                    </div>
+                                </div>
+                                <button class="quiz-btn" onclick="checkQuiz('quantifiers')">Проверить ответы</button>
+                                <div class="quiz-result">
+                                    <div class="stars-container">
+                                        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                                    </div>
+                                    <div class="score-display">0/10</div>
+                                    <div class="feedback"></div>
+                                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                                    <button class="quiz-restart" onclick="restartQuiz('quantifiers')">🔄 Пройти ещё раз</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const parent = this.parentElement;
+                parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function checkQuiz(topic) {
+            const container = document.querySelector(`.quiz-container[data-topic="${topic}"]`);
+            const questions = container.querySelectorAll('.quiz-question');
+            const resultDiv = container.querySelector('.quiz-result');
+            const scoreDisplay = resultDiv.querySelector('.score-display');
+            const feedback = resultDiv.querySelector('.feedback');
+            const progressFill = resultDiv.querySelector('.progress-fill');
+            const stars = resultDiv.querySelectorAll('.star');
+            
+            let score = 0;
+            let total = questions.length;
+            
+            questions.forEach((question) => {
+                const correctAnswer = parseInt(question.dataset.answer);
+                const selected = question.querySelector('.quiz-option.selected');
+                const options = question.querySelectorAll('.quiz-option');
+                
+                options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+                
+                if (selected) {
+                    const selectedIndex = Array.from(options).indexOf(selected);
+                    if (selectedIndex === correctAnswer) {
+                        score++;
+                        selected.classList.add('correct');
+                    } else {
+                        selected.classList.add('wrong');
+                        options[correctAnswer].classList.add('correct');
+                    }
+                } else {
+                    options[correctAnswer].classList.add('correct');
+                }
+            });
+            
+            resultDiv.classList.add('show');
+            scoreDisplay.textContent = `${score}/${total}`;
+            
+            const percentage = (score / total) * 100;
+            progressFill.style.width = `${percentage}%`;
+            
+            stars.forEach((star, index) => {
+                star.classList.remove('filled');
+                if (index < Math.round(percentage / 20)) {
+                    setTimeout(() => star.classList.add('filled'), index * 200);
+                }
+            });
+            
+            if (percentage === 100) {
+                feedback.textContent = '🎉 Отлично! Все ответы верные!';
+                feedback.style.color = '#4caf50';
+                createConfetti();
+            } else if (percentage >= 80) {
+                feedback.textContent = '👏 Очень хорошо!';
+                feedback.style.color = '#8bc34a';
+            } else if (percentage >= 60) {
+                feedback.textContent = '👍 Хорошо! Но можно лучше!';
+                feedback.style.color = '#ff9800';
+            } else {
+                feedback.textContent = '💪 Повтори тему и попробуй снова!';
+                feedback.style.color = '#f44336';
+            }
+        }
+
+        function restartQuiz(topic) {
+            const container = document.querySelector(`.quiz-container[data-topic="${topic}"]`);
+            const questions = container.querySelectorAll('.quiz-question');
+            const resultDiv = container.querySelector('.quiz-result');
+            const scoreDisplay = resultDiv.querySelector('.score-display');
+            const progressFill = resultDiv.querySelector('.progress-fill');
+            const stars = resultDiv.querySelectorAll('.star');
+            
+            questions.forEach((question) => {
+                const options = question.querySelectorAll('.quiz-option');
+                options.forEach(opt => opt.classList.remove('selected', 'correct', 'wrong'));
+            });
+            
+            resultDiv.classList.remove('show');
+            scoreDisplay.textContent = '0/10';
+            progressFill.style.width = '0%';
+            stars.forEach(star => star.classList.remove('filled'));
+        }
+
+        function createConfetti() {
+            const colors = ['#f44336', '#4caf50', '#2196f3', '#ffeb3b', '#9c27b0', '#ff9800'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                const tabs = Array.from(document.querySelectorAll('.sidebar .tab-btn'));
+                const activeTab = document.querySelector('.sidebar .tab-btn.active');
+                const currentIndex = tabs.indexOf(activeTab);
+                let newIndex;
+                if (e.key === 'ArrowDown') {
+                    newIndex = (currentIndex + 1) % tabs.length;
+                } else {
+                    newIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                }
+                tabs[newIndex].click();
+            }
+        });
+    </script>
+</body>
+</html>
+
